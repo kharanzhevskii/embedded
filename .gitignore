@@ -1,0 +1,15 @@
+# Object files
+*.o
+*.obj
+
+# Intermediate libraries
+*.so
+*.a
+*.dll
+*.dylib
+
+# Executables 
+/bin
+/*/bin
+*.exe
+*.elf
