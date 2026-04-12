@@ -2,9 +2,9 @@ This is an ARM assembly realisation of a simple C function.
 
 ### Project structure
 
-- `main.c` - program entry point and console output
+- `main.c` - program entry point, result validation and console output
 - `calculate.S` - calculate function on ARM assembly
-- `check.c` - C function for result validation
+
 
 ### Commentary on optimizations
 
@@ -37,17 +37,12 @@ sudo apt install gcc-arm-none-eabi libc6-armhf-cross qemu-user
 ```
 
 ### Build
-Executables will be created in `/bin`. To compile assembly code, run:
+Executable will be created in `/bin`. To compile assembly code, run:
 ```bash 
 mkdir -p bin
-arm-none-eabi-gcc main.c calculate.S -march=armv7e-m -specs=rdimon.specs -g -O0 -o bin/factorial
+arm-none-eabi-gcc main.c calculate.S -march=armv7e-m -specs=rdimon.specs -g -O0 -o bin/calculate
 ```
 Flag `-g` is for debug, `-O0` can be changed to other optimizators.
-
-To compile C function, run:
-```bash
-gcc check.c -g -O0 -o bin/check
-```
 
 ### Run
 
@@ -57,14 +52,7 @@ qemu-arm -L /usr/arm-linux-gnueabihf/ -cpu cortex-m7 ./bin/calculate
 ```
 You should see the calculated result in command line, for example:
 ```bash
-Result: 229
-```
-Now, run validation function:
-```bash
-./bin/check
-```
-You should see the same result:
-```bash
-Result: 229
+ASM: 142129
+C:   142129
 ```
 
